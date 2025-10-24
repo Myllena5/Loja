@@ -1,0 +1,32 @@
+<div class="detalhes-container">
+
+  @if (loading) {
+    <div class="mensagem carregando">
+      <div class="spinner"></div>
+      <p>Carregando produto...</p>
+    </div>
+  }
+
+  @if (erro) {
+    <div class="mensagem erro">
+      <p>{{ erro }}</p>
+      <button (click)="voltar()">Voltar</button>
+    </div>
+  }
+
+  @if (!loading && produto) {
+    <div class="produto-detalhes">
+      <button class="voltar" (click)="voltar()">← Voltar</button>
+
+      <div class="conteudo">
+        <div class="info">
+          <h1>{{ produto.nome }}</h1>
+          <p><strong>Marca:</strong> {{ produto.marca }}</p>
+          <p><strong>Preço:</strong> R$ {{ produto.preco | number:'1.2-2' }}</p>
+          <p><strong>Quantidade em estoque:</strong> {{ produto.quantidade }}</p>
+          <p><strong>ID do produto:</strong> {{ produto.id }}</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

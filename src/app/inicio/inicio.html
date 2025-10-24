@@ -1,0 +1,30 @@
+<div class="inicio-container">
+  <h1 class="titulo">Bem-vindo à Loja</h1>
+
+  @if (loading) {
+    <div class="mensagem carregando">
+      Carregando produtos…
+    </div>
+  }
+
+  @if (erro) {
+    <div class="mensagem erro">
+      Ocorreu um erro ao buscar os produtos. Tente novamente mais tarde.
+    </div>
+  }
+
+  @if (!loading && !erro) {
+    <div class="produtos-grid">
+      @for (p of produtos; track p.id) {
+        <div class="produto-card" (click)="verDetalhes(p.id)">
+          <div class="produto-info">
+            <h2 class="nome">{{ p.nome }}</h2>
+            <p><strong>Marca:</strong> {{ p.marca }}</p>
+            <p><strong>Quantidade:</strong> {{ p.quantidade }}</p>
+            <p class="preco">💰 R$ {{ p.preco | number:'1.2-2' }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
